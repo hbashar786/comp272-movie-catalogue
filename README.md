@@ -8,7 +8,7 @@
 | **Solution 2** | `HashMap` by ID + `TreeMap` (Red-Black tree) by (year, ID) | Team adapter around `java.util.TreeMap` |
 
 Both use a binary heap of size k (`java.util.PriorityQueue`) for `topRated`. The report is
-`docs/Report.pdf`.
+`docs/Movie Catalogue Final Report.pdf`.
 
 ## Repository layout
 
@@ -17,8 +17,8 @@ src/main/java/movies/          MovieCatalogue, Movie, DatasetReader, Solution1, 
 src/main/java/movies/bench/    Benchmark.java (benchmark harness)
 src/test/java/movies/          JUnit tests: MovieCatalogueTest (shared), Solution1Test, Solution2Test
 results/                       Raw benchmark results: raw_timing.csv, counters.csv
-docs/                          Report.pdf, proposal, BenchmarkResults/ (workbook, results PDF,
-                               Brendan's Stage 4 report)
+docs/                          Movie Catalogue Final Report.pdf, proposal, BenchmarkResults/
+                               (workbook, results PDF, Brendan's Stage 4 report)
 data/                          MovieLens CSV files (not included)
 ```
 
@@ -82,7 +82,7 @@ All tables and plots of the report come from two raw CSV files and one Excel wor
 
 Add `quick` at the end of either command for a short test run (fewer runs and ratings).
 
-**Step 2: update the workbook** `docs/BenchmarkResults/Stage4_Benchmark_Results.xlsx`:
+**Step 2: update the workbook** `docs/BenchmarkResults/Benchmark-Results.xlsx`:
 
 1. Paste the rows of `raw_timing.csv` (without the header) into the sheet **Raw Timings** from cell A2.
 2. Paste the rows of `counters.csv` (without the header) into the sheet **Counters** from cell A2.
