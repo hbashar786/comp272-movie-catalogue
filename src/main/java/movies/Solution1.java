@@ -3,6 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.PriorityQueue;
+import java.util.Collections;
 
 
 
@@ -167,24 +168,35 @@ public class Solution1 implements MovieCatalogue {
         {
             MovieData data = this.byYear.get(i);
 
-            if(data.ratingnumber > 0 && data.ratingnumber >= minRatings)
+            if(data.ratingnumber == 0 || data.ratingnumber < minRatings)
+            {
+                continue;
+            }
+            if(heap.size() < k)
             {
                 heap.add(data);
 
-                if(heap.size() > k)
-                {
-                    heap.poll();
-                }
                 if(COUNTERS)
                 {
                     this.heapOperations++;
                 }
             }
+            else if(rank(data, heap.peek()) > 0)
+            {
+                heap.poll();
+                heap.add(data);
+
+                if(COUNTERS)
+                {
+                    this.heapOperations += 2;
+                }
+            }
         }
         while(!heap.isEmpty())
         {
-            result.add(0, heap.poll().movie);
+            result.add(heap.poll().movie);
         }
+        Collections.reverse(result);
 
         return result;
     }

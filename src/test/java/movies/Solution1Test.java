@@ -62,6 +62,14 @@ class Solution1Test extends MovieCatalogueTest {
         }
 
         solution.topRated(2000, 2000, 5, 1);
-        assertEquals(100, solution.getHeapOperations());
+        assertEquals(5, solution.getHeapOperations());
+
+        solution.resetCounters();
+        for(int i = 1; i <= 100; i++)
+        {
+            solution.addRating(i, i / 25.0);
+        }
+        solution.topRated(2000, 2000, 5, 1);
+        assertEquals(5 + 2 * 95, solution.getHeapOperations());
     }
 }

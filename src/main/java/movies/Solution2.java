@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.Comparator;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.PriorityQueue;
 
 
@@ -185,14 +186,15 @@ public class Solution2 implements MovieCatalogue {
                     }
                 }       
             }   
-            while (!topMovies.isEmpty()) {
-                results.add(0, topMovies.poll().movie);
+            while (!topMovies.isEmpty()) 
+            {
+                results.add(topMovies.poll().movie);
             }
+
+            Collections.reverse(results);
 
             return results;
     }
-
-
 
     @Override
     public int size() {
