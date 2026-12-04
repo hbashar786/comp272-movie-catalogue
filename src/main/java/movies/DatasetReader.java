@@ -108,7 +108,7 @@ public final class DatasetReader {
             }
 
             String g = line.substring(last + 1);
-            List<String> genre = g.equals("(No Genres Were Listed)") ? List.of() : List.of(g.split("\\|"));
+            List<String> genre = g.equals(NO_GENRES) ? List.of() : List.of(g.split("\\|"));
 
             return new Movie(id, title, year, genre);
         } 
