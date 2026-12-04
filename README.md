@@ -1,4 +1,4 @@
-# COMP 272/400C Term Project, Application B: Movie Catalogue Search Backend
+# COMP 272/400C Team Project, Application B: Movie Catalogue Search Backend
 
 **Team:** Brendan Gallagher · Hamza Bashar
 
